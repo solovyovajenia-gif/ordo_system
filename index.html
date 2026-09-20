@@ -6,6 +6,7 @@
 <meta name="description" content="Ordo System — IT infrastructure, CRM, telephony, messengers and automation setup in Dubai. From first call to a fully connected business system.">
 <title>Ordo System — IT Infrastructure and CRM Setup in Dubai</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;600&display=swap">
+
 </head>
 <body>
 <style>
@@ -154,6 +155,24 @@ main, .nav, .wa-float { position: relative; z-index: 1; }
 .hub-float { animation: float-gentle 6s ease-in-out infinite; will-change: transform; }
 @keyframes hub-ring-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+/* === INTRO (hub full-screen, then settles into the hero) === */
+html.intro-on .hub-wrap { opacity: 0; }
+html.intro-on.intro-ready .hub-wrap { opacity: 1; transition: opacity 0.6s ease; }
+html.intro-on .hub-svg { filter: brightness(1.15) saturate(1.1); }
+html.intro-out .hub-svg { transition: filter 1.3s ease; }
+html.intro-out .hub-wrap { transition: transform 1.35s cubic-bezier(0.65, 0, 0.2, 1); }
+html.intro-on .hero-text > * { opacity: 0 !important; transform: translateY(18px) !important; transition: none !important; }
+html.intro-out .hero-text > * { transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) !important; }
+html.intro-out .hero-text > *:nth-child(1) { transition-delay: 0.25s !important; }
+html.intro-out .hero-text > *:nth-child(2) { transition-delay: 0.4s !important; }
+html.intro-out .hero-text > *:nth-child(3) { transition-delay: 0.55s !important; }
+html.intro-out .hero-text > *:nth-child(4) { transition-delay: 0.7s !important; }
+html.intro-out .hero-text > *:nth-child(5) { transition-delay: 0.85s !important; }
+html.intro-on .nav-links, html.intro-on .mobile-toggle, html.intro-on .wa-float, html.intro-on .nav-progress { opacity: 0 !important; pointer-events: none; }
+html.intro-out .nav-links, html.intro-out .mobile-toggle, html.intro-out .wa-float, html.intro-out .nav-progress { transition: opacity 0.8s ease 0.6s; }
+html.intro-on .nav { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.intro-out .nav { transition: background 0.8s ease 0.4s, border-color 0.8s ease 0.4s; }
+
 /* === LOGO CAROUSEL === */
 .logo-strip { padding: 44px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; position: relative; background: rgba(14,24,36,0.4); backdrop-filter: blur(6px); }
 .logo-strip::before, .logo-strip::after { content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; pointer-events: none; }
@@ -252,6 +271,42 @@ main, .nav, .wa-float { position: relative; z-index: 1; }
 .about-list li b { display: block; color: var(--fg); font-weight: 600; font-size: 0.9375rem; margin-bottom: 2px; }
 .about-list i { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-hover); background: var(--accent-glow); display: flex; align-items: center; justify-content: center; font-style: normal; color: var(--accent); font-size: 0.7rem; font-weight: 700; }
 
+/* === CASES — CAROUSEL === */
+.cases { padding: 20px 0 110px; }
+.cases-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.cases-nav { display: flex; gap: 8px; flex-shrink: 0; }
+.cases-nav button {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-hover); background: rgba(169,193,217,0.06);
+  color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s;
+}
+.cases-nav button:hover { background: rgba(169,193,217,0.14); border-color: var(--accent); }
+.cases-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cases-viewport { margin: 0 -24px; padding: 0 24px; scroll-padding: 0 24px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cases-viewport::-webkit-scrollbar { display: none; }
+.cases-track { display: flex; gap: 16px; padding: 6px 0 12px; }
+.case-card {
+  flex: 0 0 min(460px, 82vw); scroll-snap-align: start; scroll-snap-stop: always;
+  background: linear-gradient(160deg, rgba(23,40,61,0.92), rgba(19,34,51,0.92)); border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px 28px 24px; position: relative; overflow: hidden;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.case-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+.case-card::after { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(169,193,217,0.45), transparent); }
+.case-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.case-client { font-family: 'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); font-size: 0.75rem; }
+.case-ind { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim); text-align: right; }
+.case-card h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; margin-bottom: 16px; letter-spacing: -0.01em; }
+.case-row { display: grid; grid-template-columns: 58px 1fr; gap: 12px; font-size: 0.875rem; color: var(--fg-muted); line-height: 1.55; margin-bottom: 10px; }
+.case-row b { color: var(--accent); font-weight: 600; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 3px; }
+.case-result { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--fg); display: flex; gap: 10px; align-items: flex-start; }
+.case-result i { font-style: normal; color: var(--accent); flex-shrink: 0; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.case-tags span { font-size: 0.65rem; font-weight: 500; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-hover); color: var(--accent-light); background: rgba(169,193,217,0.06); }
+.cases-dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+.cases-dots button { width: 8px; height: 8px; border-radius: 50%; border: none; background: rgba(169,193,217,0.25); cursor: pointer; padding: 0; transition: background 0.2s, width 0.2s; }
+.cases-dots button.active { background: var(--accent); width: 24px; border-radius: 4px; }
+
 /* === CONTACT === */
 .contact { padding: 110px 0; }
 .contact-panel {
@@ -344,6 +399,10 @@ a.cm-value:hover { color: var(--accent-light); }
   .about-grid { grid-template-columns: 1fr; gap: 32px; }
   .about-photo { width: 100%; max-width: 420px; margin: 0 auto; }
   .about-text > p { max-width: none; }
+  .cases { padding-bottom: 80px; }
+  .cases-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .case-card { flex-basis: 84vw; padding: 22px 20px 20px; }
+  .case-row { grid-template-columns: 52px 1fr; gap: 10px; font-size: 0.8125rem; }
   .contact-panel { padding: 32px 24px; border-radius: 18px; }
   .contact-grid { grid-template-columns: 1fr; gap: 36px; }
   .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; background: rgba(14,24,36,0.97); flex-direction: column; padding: 18px 24px; gap: 16px; border-bottom: 1px solid var(--border); }
@@ -371,6 +430,19 @@ a.cm-value:hover { color: var(--accent-light); }
   #particles { display: none; }
 }
 </style>
+<script>
+(function () {
+  try {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && !location.hash) {
+      document.documentElement.classList.add('intro-on');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      // Failsafe: never leave the page hidden if something goes wrong later
+      setTimeout(function () { document.documentElement.classList.remove('intro-on', 'intro-ready', 'intro-out'); }, 7000);
+    }
+  } catch (e) {}
+})();
+</script>
 
 <!-- LAYERED BACKGROUND -->
 <div class="bg" aria-hidden="true">
@@ -392,6 +464,7 @@ a.cm-value:hover { color: var(--accent-light); }
     <ul class="nav-links" id="navLinks">
       <li><a href="#services">Services</a></li>
       <li><a href="#how">How It Works</a></li>
+      <li><a href="#cases">Cases</a></li>
       <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
     </ul>
     <button class="mobile-toggle" aria-label="Menu" id="menuToggle">
@@ -615,6 +688,65 @@ a.cm-value:hover { color: var(--accent-light); }
   </div>
 </section>
 
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="cases-head reveal">
+      <div>
+        <div class="section-eyebrow">Cases</div>
+        <h2 class="section-title">Systems that are already running</h2>
+        <p class="section-sub">Four recent projects — what was broken, what we built, what changed.</p>
+      </div>
+      <div class="cases-nav">
+        <button type="button" id="casesPrev" aria-label="Previous case"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="casesNext" aria-label="Next case"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="cases-viewport reveal" data-delay="1" id="casesViewport">
+      <div class="cases-track" id="casesTrack">
+
+        <article class="case-card">
+          <div class="case-top"><span class="case-client">Visa services company</span><span class="case-ind">Dubai · Full setup</span></div>
+          <h3>From a licence to a fully running business in four weeks</h3>
+          <div class="case-row"><b>Before</b><span>A licensed company with no website, corporate email, CRM or analytics.</span></div>
+          <div class="case-row"><b>Built</b><span>Bilingual website, domain and hosting, Google Workspace email, GA4, both lead forms wired into Kommo CRM with UTM tracking, Telegram auto-replies, a privacy policy ready for Meta ads.</span></div>
+          <div class="case-result"><i>→</i><span>Every enquiry lands in one CRM pipeline with its source attached.</span></div>
+          <div class="case-tags"><span>Website</span><span>Hosting</span><span>Workspace</span><span>Kommo CRM</span><span>GA4</span></div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top"><span class="case-client">Visa services company</span><span class="case-ind">Partner programme</span></div>
+          <h3>Agent referral portal with automatic CRM tagging</h3>
+          <div class="case-row"><b>Before</b><span>Partners sent clients by hand and never knew what happened next.</span></div>
+          <div class="case-row"><b>Built</b><span>Personal referral links per agent, automatic Source / Company tagging in Kommo, a live status page for each agent, commission tracking, an admin console and a two-page playbook for managers.</span></div>
+          <div class="case-result"><i>→</i><span>An agent is onboarded with one link in five minutes. Zero manual tagging.</span></div>
+          <div class="case-tags"><span>Automation</span><span>Apps Script</span><span>Kommo CRM</span></div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top"><span class="case-client">Real estate agency</span><span class="case-ind">Dubai · CRM</span></div>
+          <h3>CRM set up from scratch with every channel connected</h3>
+          <div class="case-row"><b>Before</b><span>Leads scattered across personal phones and chats, no shared pipeline.</span></div>
+          <div class="case-row"><b>Built</b><span>Kommo CRM configured around the sales process, Facebook Page and Meta Business portfolio, official WhatsApp Business API connected natively — no third-party bridge — plus Instagram and Facebook lead channels.</span></div>
+          <div class="case-result"><i>→</i><span>All channels in one inbox. No middleman fees, no ban risk.</span></div>
+          <div class="case-tags"><span>Kommo CRM</span><span>WhatsApp API</span><span>Meta</span><span>Channels</span></div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top"><span class="case-client">Service business</span><span class="case-ind">Dubai · WhatsApp recovery</span></div>
+          <h3>Blocked WhatsApp channel brought back the same day</h3>
+          <div class="case-row"><b>Before</b><span>The business WhatsApp number got blocked — the main sales channel went silent.</span></div>
+          <div class="case-row"><b>Built</b><span>Diagnosed the cause of the block, restored the channel and reconnected it to the CRM, with a setup that keeps the number safe going forward.</span></div>
+          <div class="case-result"><i>→</i><span>Channel back the same day. Sales conversations resumed without losing history.</span></div>
+          <div class="case-tags"><span>WhatsApp</span><span>Kommo CRM</span><span>Support</span></div>
+        </article>
+
+      </div>
+    </div>
+    <div class="cases-dots" id="casesDots" aria-hidden="true"></div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="container">
@@ -625,7 +757,6 @@ a.cm-value:hover { color: var(--accent-light); }
           <h2 class="section-title">Let's wire it up</h2>
           <p class="contact-desc">Tell us what you need and we'll come back with a plan — before you commit to anything.</p>
           <div>
-            <div class="contact-method"><div class="cm-icon"><svg fill="none" stroke="#A9C1D9" stroke-width="1.6"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M2 6l7 4.5L16 6"/></svg></div><div><div class="cm-label">Email</div><div class="cm-value">solovyova.jenia@gmail.com</div></div></div>
             <div class="contact-method"><div class="cm-icon"><svg fill="none" stroke="#A9C1D9" stroke-width="1.6"><path d="M3 5C3 12 7 16 14 16l1.2-3-2.2-1.1-1.2 1.2C9 12 7 10 5.8 7l1.2-.8L5.8 3.5 3 5z"/></svg></div><div><div class="cm-label">WhatsApp / Call</div><a class="cm-value" href="https://wa.me/971558715516" target="_blank" rel="noopener" data-track="WhatsApp contact">+971 55 871 5516</a></div></div>
             <div class="contact-method"><div class="cm-icon"><svg fill="none" stroke="#A9C1D9" stroke-width="1.6"><circle cx="9" cy="9" r="7"/><path d="M13 9A4 4 0 005 9"/><circle cx="9" cy="9" r="1.2" fill="#A9C1D9"/></svg></div><div><div class="cm-label">Location</div><div class="cm-value">Dubai, UAE</div></div></div>
           </div>
@@ -849,6 +980,112 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZy
     }
     requestAnimationFrame(frame);
   }
+})();
+
+// Intro: hub fills the screen, then glides into its place in the hero
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('intro-on')) return;
+  var wrap = document.getElementById('hubWrap');
+  var svg = wrap && wrap.querySelector('.hub-svg');
+  if (!wrap || !svg) { root.classList.remove('intro-on'); return; }
+
+  var HOLD = 2000, MOVE = 1350, NAV_H = 60;
+  var leaving = false, finished = false, holdTimer = null;
+
+  window.scrollTo(0, 0);
+  var r = svg.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var target = Math.min(vw * 0.94, (vh - NAV_H) * 0.9, 900);
+  var scale = Math.max(1, target / r.width);
+  var dx = vw / 2 - (w.left + w.width / 2);
+  var dy = (vh + NAV_H) / 2 - (w.top + w.height / 2);
+  wrap.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+  void wrap.offsetWidth;
+  root.classList.add('intro-ready');
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    root.classList.remove('intro-on', 'intro-ready', 'intro-out');
+    wrap.style.transform = '';
+    window.removeEventListener('wheel', block, blockOpts);
+    window.removeEventListener('touchmove', block, blockOpts);
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('pointerdown', leave);
+    window.removeEventListener('resize', finish);
+  }
+  function leave() {
+    if (leaving) return;
+    leaving = true;
+    clearTimeout(holdTimer);
+    root.classList.add('intro-out');
+    void wrap.offsetWidth;
+    root.classList.remove('intro-on', 'intro-ready');
+    wrap.style.transform = 'translate(0px,0px) scale(1)';
+    setTimeout(finish, MOVE + 150);
+  }
+  var blockOpts = { passive: false };
+  function block(e) { if (!finished) { e.preventDefault(); leave(); } }
+  function onKey(e) {
+    if (finished) return;
+    if ([' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
+    leave();
+  }
+  window.addEventListener('wheel', block, blockOpts);
+  window.addEventListener('touchmove', block, blockOpts);
+  window.addEventListener('keydown', onKey);
+  window.addEventListener('pointerdown', leave);
+  window.addEventListener('resize', finish);
+
+  holdTimer = setTimeout(leave, HOLD);
+})();
+
+// Cases carousel: snap scroll, arrows, dots, autoplay (pauses on hover/touch)
+(function () {
+  var vp = document.getElementById('casesViewport');
+  var track = document.getElementById('casesTrack');
+  if (!vp || !track) return;
+  var cards = Array.prototype.slice.call(track.children);
+  var dotsWrap = document.getElementById('casesDots');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var idx = 0, timer = null, paused = false;
+
+  cards.forEach(function (_, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.addEventListener('click', function () { go(i, true); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function step() { return cards[0].offsetWidth + parseFloat(getComputedStyle(track).gap || 16); }
+  function go(i, user) {
+    idx = (i + cards.length) % cards.length;
+    vp.scrollTo({ left: idx * step(), behavior: reduced ? 'auto' : 'smooth' });
+    if (user) restart();
+  }
+  function sync() {
+    var max = vp.scrollWidth - vp.clientWidth;
+    var i = vp.scrollLeft >= max - 2 ? cards.length - 1 : Math.round(vp.scrollLeft / step());
+    if (i !== idx) idx = Math.max(0, Math.min(cards.length - 1, i));
+    dots.forEach(function (d, k) { d.classList.toggle('active', k === idx); });
+  }
+  function restart() {
+    clearInterval(timer);
+    if (reduced) return;
+    timer = setInterval(function () { if (!paused && document.visibilityState === 'visible') go(idx + 1); }, 6000);
+  }
+
+  document.getElementById('casesPrev').addEventListener('click', function () { go(idx - 1, true); });
+  document.getElementById('casesNext').addEventListener('click', function () { go(idx + 1, true); });
+  vp.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+  ['pointerenter', 'touchstart', 'focusin'].forEach(function (e) { vp.addEventListener(e, function () { paused = true; }, { passive: true }); });
+  ['pointerleave', 'touchend', 'focusout'].forEach(function (e) { vp.addEventListener(e, function () { paused = false; restart(); }, { passive: true }); });
+  window.addEventListener('resize', function () { go(idx); });
+
+  sync();
+  restart();
 })();
 </script>
 </body>
