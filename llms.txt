@@ -1,0 +1,20 @@
+# Ordo System
+
+> Ordo System sets up the IT infrastructure a business in Dubai and the UAE runs on: CRM (Kommo), official WhatsApp Business API, office telephony, websites, analytics and automation, connected into one system.
+
+## Services
+- [Services and contact](https://ordosystem.it.com/): infrastructure setup, website, AI and automation, process optimisation, business analysis, project management
+
+## Blog
+- [A referral programme that counts itself](https://ordosystem.it.com/blog/referral-program-for-agents/): We set up a referral programme for a client who works with agents. Agents see their clients and bonus, the company sees who brought whom, and nobody reconciles anything by hand.
+- [5 signs your business WhatsApp is about to get banned](https://ordosystem.it.com/blog/whatsapp-ban-signs/): Why WhatsApp numbers linked to a CRM by QR code keep getting banned, the five warning signs, and what to do: official WhatsApp Business API on a company number.
+- [Before you sign the Ejari, ask about telephony](https://ordosystem.it.com/blog/ejari-office-telephony-dubai/): In the UAE, phone numbers, fibre and building access all go through Etisalat and du. What to check about office telephony before you sign the Ejari.
+- [Three signs your CRM is just a notebook](https://ordosystem.it.com/blog/crm-or-notebook/): A one-minute test for your CRM: are all lead channels connected, what is in the client card, and who builds the reports. Three signs it is only a contact list.
+- [The tax invoice took 14 days. Then it took 4 hours](https://ordosystem.it.com/blog/tax-invoice-4-hours-not-14-days/): A CRM contractor spent two weeks unable to produce a tax invoice with automatic tax calculation. We solved it in four hours with a small external service. Why they got stuck.
+- [Meta verification for WhatsApp: the order that gets you through](https://ordosystem.it.com/blog/meta-business-verification-whatsapp/): Why Meta disables accounts, rejects numbers and turns down templates during WhatsApp Business API setup, and the order of steps we follow to pass business verification.
+- [There is no universal CRM](https://ordosystem.it.com/blog/no-universal-crm/): A client told us the word Bitrix makes his eye twitch. Why big CRMs fail in small teams, the two usual ways out, and the question to answer before comparing pricing plans.
+
+## Contact
+- WhatsApp: +971 55 871 5516
+- Website form: https://ordosystem.it.com/#contact
+- Location: Dubai, United Arab Emirates

@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Ordo System — IT infrastructure, CRM, telephony, messengers and automation setup in Dubai. From first call to a fully connected business system.">
 <title>Ordo System — IT Infrastructure and CRM Setup in Dubai</title>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ordosystem.it.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ordo System">
+<meta property="og:title" content="Ordo System — IT Infrastructure and CRM Setup in Dubai">
+<meta property="og:description" content="CRM, telephony, messengers, website and automation set up and connected, so your business works from day one.">
+<meta property="og:url" content="https://ordosystem.it.com/">
+<meta property="og:image" content="https://ordosystem.it.com/blog/og/blog-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ordo System","url":"https://ordosystem.it.com/","description":"IT infrastructure, CRM, WhatsApp Business API, telephony, websites and automation setup for businesses in Dubai and the UAE.","telephone":"+971558715516","areaServed":["Dubai","United Arab Emirates"],"address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"}}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XWZR0DRT0Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XWZR0DRT0Q');
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Josefin+Sans:wght@300;600&display=swap">
 
 </head>
@@ -157,9 +175,18 @@ main, .nav, .wa-float { position: relative; z-index: 1; }
 
 /* === INTRO (hub full-screen, then settles into the hero) === */
 html.intro-on .hub-wrap { opacity: 0; }
-html.intro-on.intro-ready .hub-wrap { opacity: 1; transition: opacity 0.6s ease; }
-html.intro-on .hub-svg { filter: brightness(1.15) saturate(1.1); }
-html.intro-out .hub-svg { transition: filter 1.3s ease; }
+html.intro-on.intro-ready .hub-wrap { opacity: 1; }
+/* hub builds itself piece by piece */
+html.hub-build .hub-svg .ib-fade { opacity: 0; }
+html.hub-build .hub-svg .ib-pop { opacity: 0; transform: scale(0.3); transform-box: fill-box; transform-origin: center; }
+html.hub-build .hub-svg .ib-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+html.hub-build .hub-svg .ib-vis { visibility: hidden; }
+html.hub-build .hub-layer { opacity: 0; }
+html.hub-build.hub-built .hub-svg .ib-fade { opacity: 1; transition: opacity 0.7s ease var(--d, 0s); }
+html.hub-build.hub-built .hub-svg .ib-pop { opacity: 1; transform: scale(1); transition: opacity 0.45s ease var(--d, 0s), transform 0.75s cubic-bezier(0.2, 1.35, 0.4, 1) var(--d, 0s); }
+html.hub-build.hub-built .hub-svg .ib-draw { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur, 0.6s) cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0s); }
+html.hub-build.hub-built .hub-svg .ib-vis { visibility: visible; transition: visibility 0s linear var(--d, 0s); }
+html.hub-build.hub-built .hub-layer { opacity: 1; transition: opacity 1.1s ease 1.9s; }
 html.intro-out .hub-wrap { transition: transform 1.35s cubic-bezier(0.65, 0, 0.2, 1); }
 html.intro-on .hero-text > * { opacity: 0 !important; transform: translateY(18px) !important; transition: none !important; }
 html.intro-out .hero-text > * { transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) !important; }
@@ -435,10 +462,10 @@ a.cm-value:hover { color: var(--accent-light); }
   try {
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced && !location.hash) {
-      document.documentElement.classList.add('intro-on');
+      document.documentElement.classList.add('intro-on', 'hub-build');
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       // Failsafe: never leave the page hidden if something goes wrong later
-      setTimeout(function () { document.documentElement.classList.remove('intro-on', 'intro-ready', 'intro-out'); }, 7000);
+      setTimeout(function () { document.documentElement.classList.remove('intro-on', 'intro-ready', 'intro-out', 'hub-build', 'hub-built'); }, 8000);
     }
   } catch (e) {}
 })();
@@ -465,6 +492,7 @@ a.cm-value:hover { color: var(--accent-light); }
       <li><a href="#services">Services</a></li>
       <li><a href="#how">How It Works</a></li>
       <li><a href="#cases">Cases</a></li>
+      <li><a href="/blog/">Blog</a></li>
       <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
     </ul>
     <button class="mobile-toggle" aria-label="Menu" id="menuToggle">
@@ -791,6 +819,9 @@ a.cm-value:hover { color: var(--accent-light); }
 </a>
 
 <script>
+// GA4 helper: no-op where the Google tag is absent (e.g. the preview artifact)
+function ga() { if (typeof window.gtag === 'function') window.gtag.apply(null, arguments); }
+
 // Paste the Apps Script Web App URL here (see google-apps-script/README.md)
 var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZyd2QVkA0yFbC1LOstkrEgEY6dLemxsLts2MCcV_J03rreYNu_/exec';
 
@@ -820,6 +851,7 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZy
     setStatus(defaultStatus, false);
     fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
       .then(function () {
+        ga('event', 'generate_lead', { form_name: 'contact', service: form.service.value || '(not set)' });
         btn.textContent = 'Sent!';
         setStatus('Thank you — we will reply within 15 minutes', false);
         form.reset();
@@ -836,6 +868,7 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZy
 
   // Log WhatsApp clicks to the same sheet (source: whatsapp-click)
   function track(label) {
+    ga('event', 'whatsapp_click', { link_text: label });
     if (!FORM_ENDPOINT) return;
     var body = new URLSearchParams({ name: label, source: 'whatsapp-click', message: 'Clicked on ' + location.href });
     if (navigator.sendBeacon) navigator.sendBeacon(FORM_ENDPOINT, body);
@@ -843,6 +876,11 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZy
   }
   document.querySelectorAll('[data-track]').forEach(function (el) {
     el.addEventListener('click', function () { track(el.getAttribute('data-track')); });
+  });
+  [['.hero .btn-primary', 'hero_setup_plan'], ['.hero .btn-ghost', 'hero_see_services'], ['.hero-more', 'hero_see_services_mobile'], ['.nav-cta', 'nav_get_in_touch']].forEach(function (pair) {
+    document.querySelectorAll(pair[0]).forEach(function (el) {
+      el.addEventListener('click', function () { ga('event', 'cta_click', { cta: pair[1] }); });
+    });
   });
 })();
 
@@ -988,9 +1026,35 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZy
   if (!root.classList.contains('intro-on')) return;
   var wrap = document.getElementById('hubWrap');
   var svg = wrap && wrap.querySelector('.hub-svg');
-  if (!wrap || !svg) { root.classList.remove('intro-on'); return; }
+  if (!wrap || !svg) { root.classList.remove('intro-on', 'hub-build'); return; }
 
-  var HOLD = 2000, MOVE = 1350, NAV_H = 60;
+  var HOLD = 3000, MOVE = 1350, NAV_H = 60, BUILD = 2900;
+
+  // Tag hub parts with their build step and delay
+  function tag(el, cls, d, extra) {
+    if (!el) return;
+    el.classList.add(cls);
+    el.style.setProperty('--d', d + 's');
+    if (extra) for (var k in extra) el.style.setProperty(k, extra[k]);
+  }
+  var q = function (sel) { return Array.prototype.slice.call(svg.querySelectorAll(sel)); };
+  tag(svg.querySelector('circle[fill="url(#bgGlow)"]'), 'ib-fade', 0);
+  tag(svg.querySelector('circle[fill="url(#centerFill)"]'), 'ib-pop', 0.1);
+  q(':scope > text').forEach(function (t) { tag(t, 'ib-fade', 0.4); });
+  tag(svg.querySelector('circle[stroke="url(#ringGrad)"]'), 'ib-draw', 0.45, { '--len': '1132', '--dur': '1.1s' });
+  q(':scope > circle[stroke-dasharray]').forEach(function (c) { tag(c, 'ib-fade', 1.0); });
+  q('.spoke-glow').forEach(function (l, i) { tag(l, 'ib-draw', 0.7 + i * 0.09, { '--len': '200', '--dur': '0.55s' }); });
+  q('.spoke').forEach(function (l, i) { tag(l, 'ib-draw', 0.7 + i * 0.09, { '--len': '200', '--dur': '0.55s' }); });
+  q(':scope > g[transform]').forEach(function (g, i) {
+    var d = 1.05 + i * 0.13;
+    tag(g, 'ib-fade', d);
+    tag(g.querySelector('.node-bg'), 'ib-pop', d);
+  });
+  q(':scope > circle').forEach(function (c) {
+    if (!c.querySelector('animate') || c.classList.contains('spark')) return;
+    tag(c, 'ib-vis', c.getAttribute('r') === '46' ? 0.7 : 2.1);
+  });
+  q('.spark').forEach(function (c, i) { tag(c, 'ib-vis', 2.0 + i * 0.05); });
   var leaving = false, finished = false, holdTimer = null;
 
   window.scrollTo(0, 0);
@@ -1003,12 +1067,18 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyWGlrq9_hw8BSKFFZy
   wrap.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
   void wrap.offsetWidth;
   root.classList.add('intro-ready');
+  void wrap.offsetWidth;
+  root.classList.add('hub-built');
+  var builtAt = Date.now();
+  function endBuild() { root.classList.remove('hub-build', 'hub-built'); }
 
   function finish() {
     if (finished) return;
     finished = true;
     root.classList.remove('intro-on', 'intro-ready', 'intro-out');
     wrap.style.transform = '';
+    // if the visitor skipped early, let the remaining pieces finish building before dropping the rules
+    setTimeout(endBuild, Math.max(0, BUILD - (Date.now() - builtAt)));
     window.removeEventListener('wheel', block, blockOpts);
     window.removeEventListener('touchmove', block, blockOpts);
     window.removeEventListener('keydown', onKey);
